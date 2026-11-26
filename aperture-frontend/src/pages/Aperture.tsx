@@ -353,6 +353,46 @@ function DpiitBadge() {
     </a>
   );
 }
+function ZohoHeroBadge() {
+  return (
+    <a
+      className="ap-zoho-hero-badge"
+      href="https://www.zoho.com/startups/"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Zoho for Startups Official Programme Member — learn about the programme"
+    >
+      <span className="ap-zoho-hero-mark">
+        <img src="/brand/zoho-logo.png" alt="Zoho" />
+      </span>
+      <span className="ap-zoho-hero-label">
+        <strong>Zoho for Startups</strong>
+        <span>Official Programme Member</span>
+      </span>
+      <ArrowUpRight size={14} aria-hidden="true" />
+    </a>
+  );
+}
+function NvidiaHeroBadge() {
+  return (
+    <a
+      className="ap-zoho-hero-badge ap-nvidia-hero-badge"
+      href="https://www.nvidia.com/en-us/startups/"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="NVIDIA Inception Programme Member — learn about the programme"
+    >
+      <span className="ap-zoho-hero-mark">
+        <img src="/brand/nvidia-logo.svg" alt="NVIDIA" />
+      </span>
+      <span className="ap-zoho-hero-label">
+        <strong>NVIDIA Inception</strong>
+        <span>Programme Member</span>
+      </span>
+      <ArrowUpRight size={14} aria-hidden="true" />
+    </a>
+  );
+}
 function Hero() {
   return (
     <section className="ap-hero">
@@ -373,7 +413,11 @@ function Hero() {
             Talk to us <ArrowRight size={15} />
           </a>
         </div>
-        <DpiitBadge />
+        <div className="ap-hero-recognitions" aria-label="Official recognitions">
+          <DpiitBadge />
+          <ZohoHeroBadge />
+          <NvidiaHeroBadge />
+        </div>
       </Reveal>
       <Reveal className="ap-preview-wrap">
         <BeaconPreview />
@@ -1140,10 +1184,11 @@ function EcosystemRecognition() {
             </h2>
             <p>
               Aperture Intelligence is officially accepted into the Zoho for
-              Startups Programme—supporting the operational foundation behind
-              the work we are building.
+              Startups Programme and NVIDIA Inception—supporting the operational
+              and AI foundations behind the work we are building.
             </p>
           </div>
+          <div className="ap-ecosystem-cards">
           <a
             className="ap-zoho-recognition"
             href="https://www.zoho.com/startups/"
@@ -1167,6 +1212,30 @@ function EcosystemRecognition() {
             </span>
             <ArrowUpRight size={15} aria-hidden="true" />
           </a>
+          <a
+            className="ap-zoho-recognition ap-nvidia-recognition"
+            href="https://www.nvidia.com/en-us/startups/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Learn about the NVIDIA Inception Program"
+          >
+            <span className="ap-zoho-card-label">
+              <i aria-hidden="true" /> Official recognition
+            </span>
+            <span className="ap-zoho-logo-wrap">
+              <img
+                src="/brand/nvidia-logo.svg"
+                alt="NVIDIA"
+                className="ap-zoho-logo"
+              />
+            </span>
+            <span className="ap-zoho-copy">
+              <strong>NVIDIA Inception</strong>
+              <span>Programme Member</span>
+            </span>
+            <ArrowUpRight size={15} aria-hidden="true" />
+          </a>
+          </div>
         </div>
       </Reveal>
     </section>

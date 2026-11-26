@@ -30,7 +30,7 @@
 .ap-site-building .ap-hero h1,
 .ap-site-building .ap-hero > div:first-child > p,
 .ap-site-building .ap-hero > div:first-child > .ap-actions,
-.ap-site-building .ap-hero > div:first-child > .ap-dpiit-badge,
+.ap-site-building .ap-hero > div:first-child > .ap-hero-recognitions,
 .ap-site-building .ap-preview-wrap,
 .ap-site-building main > section:not(.ap-hero),
 .ap-site-building .ap-footer {
@@ -60,16 +60,16 @@
 .ap-build-stage-6 .ap-hero h1,
 .ap-build-stage-3 .ap-hero > div:first-child > p,
 .ap-build-stage-3 .ap-hero > div:first-child > .ap-actions,
-.ap-build-stage-3 .ap-hero > div:first-child > .ap-dpiit-badge,
+.ap-build-stage-3 .ap-hero > div:first-child > .ap-hero-recognitions,
 .ap-build-stage-4 .ap-hero > div:first-child > p,
 .ap-build-stage-4 .ap-hero > div:first-child > .ap-actions,
-.ap-build-stage-4 .ap-hero > div:first-child > .ap-dpiit-badge,
+.ap-build-stage-4 .ap-hero > div:first-child > .ap-hero-recognitions,
 .ap-build-stage-5 .ap-hero > div:first-child > p,
 .ap-build-stage-5 .ap-hero > div:first-child > .ap-actions,
-.ap-build-stage-5 .ap-hero > div:first-child > .ap-dpiit-badge,
+.ap-build-stage-5 .ap-hero > div:first-child > .ap-hero-recognitions,
 .ap-build-stage-6 .ap-hero > div:first-child > p,
 .ap-build-stage-6 .ap-hero > div:first-child > .ap-actions,
-.ap-build-stage-6 .ap-hero > div:first-child > .ap-dpiit-badge,
+.ap-build-stage-6 .ap-hero > div:first-child > .ap-hero-recognitions,
 .ap-build-stage-4 .ap-preview-wrap,
 .ap-build-stage-5 .ap-preview-wrap,
 .ap-build-stage-6 .ap-preview-wrap,
@@ -1221,6 +1221,22 @@
 .ap-zoho-recognition > svg {
   align-self: end;
   color: #777;
+}
+.ap-ecosystem-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.ap-nvidia-recognition::before {
+  background: #76b900;
+}
+.ap-nvidia-recognition .ap-zoho-logo-wrap {
+  height: 72px;
+  margin: 18px 0 14px;
+}
+.ap-nvidia-recognition .ap-zoho-logo {
+  object-fit: contain;
+  object-position: left center;
 }
 .ap-company {
   border-top: 1px solid #e9e9e9;
@@ -2551,6 +2567,14 @@ html:has(.ap-site) {
 }
 
 /* Keep the official government artwork unaltered on a white surface. */
+.ap-site .ap-hero-recognitions {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 32px;
+}
 .ap-site .ap-dpiit-badge {
   display: inline-flex;
   align-items: center;
@@ -2566,18 +2590,75 @@ html:has(.ap-site) {
   text-align: left;
   transition: border-color .2s ease, box-shadow .2s ease;
 }
+.ap-site .ap-hero-recognitions .ap-dpiit-badge { margin-top: 0; }
 .ap-site .ap-dpiit-badge:hover { border-color: #999; box-shadow: 0 4px 16px #00000008; }
 .ap-site .ap-dpiit-badge:focus-visible { outline: 2px solid #111; outline-offset: 4px; }
 .ap-site .ap-dpiit-badge img { width: 145px; height: auto; flex-shrink: 0; object-fit: contain; }
 .ap-site .ap-dpiit-label { border-left: 1px solid #e3e3e3; padding-left: 16px; font-family: inherit; font-size: 12px; font-weight: 500; line-height: 1.5; white-space: nowrap; }
 .ap-site .ap-dpiit-label > span { display: block; font-size: 10px; font-weight: 400; color: #666; margin-top: 2px; }
 .ap-site .ap-dpiit-badge > svg { flex-shrink: 0; color: #666; }
+.ap-site .ap-zoho-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 100%;
+  padding: 10px 13px 10px 11px;
+  border: 1px solid #dedede;
+  border-radius: 7px;
+  background: #fff;
+  color: #111;
+  text-align: left;
+  text-decoration: none;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.ap-site .ap-zoho-hero-badge:hover { border-color: #999; box-shadow: 0 4px 16px #00000008; }
+.ap-site .ap-zoho-hero-badge:focus-visible { outline: 2px solid #111; outline-offset: 4px; }
+.ap-site .ap-zoho-hero-mark {
+  display: block;
+  width: 90px;
+  height: 40px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.ap-site .ap-zoho-hero-mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.ap-site .ap-zoho-hero-label {
+  display: block;
+  padding-left: 12px;
+  border-left: 1px solid #e3e3e3;
+  font-family: inherit;
+  white-space: nowrap;
+}
+.ap-site .ap-zoho-hero-label strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.ap-site .ap-zoho-hero-label span {
+  display: block;
+  margin-top: 2px;
+  color: #666;
+  font-size: 10px;
+  font-weight: 400;
+}
+.ap-site .ap-zoho-hero-badge > svg { flex-shrink: 0; color: #666; }
+.ap-site .ap-nvidia-hero-badge .ap-zoho-hero-mark img { object-fit: contain; }
 .ap-site .ap-footer .ap-dpiit-badge { gap: 10px; padding-right: 10px; margin-top: 20px; }
 .ap-site .ap-footer .ap-dpiit-badge img { width: 110px; }
 .ap-site .ap-footer .ap-dpiit-label { padding-left: 10px; font-size: 11px; }
 .ap-site .ap-footer .ap-dpiit-badge > svg { display: none; }
 @media (max-width: 480px) {
+  .ap-site .ap-hero-recognitions { gap: 8px; margin-top: 28px; }
   .ap-site .ap-dpiit-badge { gap: 10px; padding-right: 10px; }
   .ap-site .ap-dpiit-badge img { width: 125px; }
   .ap-site .ap-dpiit-label { padding-left: 10px; font-size: 11px; }
+  .ap-site .ap-zoho-hero-badge { gap: 10px; padding-right: 10px; }
+  .ap-site .ap-zoho-hero-mark { width: 82px; height: 37px; }
+  .ap-site .ap-zoho-hero-label { padding-left: 10px; }
 }
